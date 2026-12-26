@@ -3,24 +3,27 @@ export const profile = {
   name: "Damitha",
   handle: "damitha",
   github: "Evil-Shown",
-  role: "Full-Stack & AI Engineer",
-  tagline: "I build web systems, AI agents and the harnesses around them.",
+  role: "Software Engineer · DevOps & AI/ML",
+  tagline: "I build full-stack systems, computer-vision pipelines and AI agents, and ship them into real companies.",
   about: [
-    "Full-stack engineer working across front end and back end, and as an implementation engineer.",
-    "Currently in an AI/ML team, building AI agents and harnesses with local and cloud models, token-aware integration and automation.",
-    "I like bringing AI into how companies actually work.",
+    "Third-year Software Engineering undergraduate (SLIIT, BSc Hons IT, expected 2027) with industry experience across full-stack development, computer vision and DevOps.",
+    "Associate Software Engineer on the SPIL Labs AI & ML team, automating and integrating AI across the company's existing glass-industry software and building an in-house AI harness, SPIL AURA.",
+    "Previously a solo developer on three R&D systems during my SPIL Labs internship, forming an end-to-end pipeline from a photo of a physical glass board to CNC-ready manufacturing code, now in active use by the engineering team.",
+    "Working toward a DevOps specialisation on top of core engineering fundamentals: Kubernetes, AWS and Terraform are in progress.",
   ],
   // Leave a value empty to hide it.
-  email: "",
-  linkedin: "",
+  email: "damitharaveesh@gmail.com",
+  linkedin: "https://www.linkedin.com/in/damitha-samarakoon",
   cvUrl: "",
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Java", "TypeScript", "Rust", "C# (working knowledge)"] },
-  { group: "Engineering", items: ["Full-stack", "Front end", "Back end", "Implementation"] },
+  { group: "Languages", items: ["Python", "Java", "TypeScript / JavaScript", "Rust", "C", "C++", "C#", "Kotlin", "PHP"] },
+  { group: "Frameworks", items: ["React.js", "Three.js", "Node.js", "Express.js", "Electron.js"] },
+  { group: "DevOps & Tools", items: ["Docker & Docker Compose", "Git / GitHub", "Linux", "CI/CD", "NSSM", "IIS"] },
+  { group: "Data & Computer Vision", items: ["MySQL", "MongoDB", "Redis", "OpenCV (ArUco calibration, contour & vector pipelines)"] },
   { group: "AI / ML", items: ["AI agents", "Agent harnesses", "Local models", "Cloud models", "Tokenization", "AI integration & automation"] },
-  { group: "Platforms", items: ["Docker", "Linux (working knowledge)", "ERP systems"] },
+  { group: "In progress", items: ["Kubernetes", "AWS (CLF-C02 track)", "Terraform (SAA-C03 track)"] },
 ];
 
 export type Project = {
@@ -69,7 +72,65 @@ export const projects: Project[] = [
       { label: "Device identity", value: "Unchanged" },
     ],
   },
-  { name: "Chitra Cinema", summary: "A cinema system that is live and in use.", tags: ["Full-stack"], status: "Live" },
+  {
+    name: "Chitra Cinema",
+    summary: "A live streaming platform for Sri Lankan audiences, with catalogue browsing, live TV and a desktop app.",
+    tags: ["Next.js", "TypeScript", "Express", "Expo", "Electron"],
+    status: "Live",
+    detail: [
+      "Architected and built a multi-surface product: a web front end, an API, a mobile app and a Windows desktop app.",
+    ],
+    highlights: [
+      "Movie and series catalogue browsing from TMDB and OMDB.",
+      "HLS live TV playback and subtitle proxying.",
+      "Desktop app packaged as a multi-process Electron shell that orchestrates bundled Next.js and Express services, built with PowerShell automation.",
+      "Windows NSIS installer with GitHub Releases auto-update.",
+    ],
+    stats: [
+      { label: "Platforms", value: "Web, mobile, desktop" },
+      { label: "Auto-update", value: "GitHub Releases" },
+    ],
+  },
+  {
+    name: "GSAP Board Scanner",
+    summary: "A computer-vision pipeline that turns photos of physical glass boards into clean vector geometry for CAD.",
+    tags: ["Python", "OpenCV", "Computer Vision"],
+    status: "In use",
+    date: "2026-08",
+    highlights: [
+      "ArUco marker calibration and perspective-warp correction.",
+      "Contour detection and Douglas-Peucker vectorisation.",
+      "Output is imported straight into the company's CAD editor. Built during my SPIL Labs internship.",
+    ],
+  },
+  {
+    name: "Shape Drawer CAD Editor",
+    summary: "A parametric 2D shape editor for designing manufacturable glass shapes.",
+    tags: ["React", "Three.js", "Java"],
+    status: "In use",
+    date: "2026-08",
+    highlights: [
+      "Contributed to the React and Three.js editor.",
+      "Designed a JSON dimension-guide contract with a downstream Java rendering service, embedding geometry metadata at export time. This removed a recurring class of cross-system rendering bugs.",
+    ],
+  },
+  {
+    name: "Airline Ticket Reservation System",
+    summary: "A MERN-stack booking platform built as a SLIIT team project.",
+    tags: ["MERN", "Stripe"],
+    detail: ["Team project as Project Leader. I owned user profile management, the full backend and the Stripe payment integration."],
+  },
+  {
+    name: "Land Sales Management System",
+    summary: "A full-stack land sales application that I built solo, end to end.",
+    tags: ["PHP", "MySQL"],
+  },
+  {
+    name: "Online Shopping Store System",
+    summary: "A Java online store built as a SLIIT team project.",
+    tags: ["Java"],
+    detail: ["Team project as Project Leader. I led the team and owned user profiles with session-based login and registration."],
+  },
   { name: "Mini ERP systems", summary: "Simple, focused ERP systems built as side projects.", tags: ["ERP"] },
   { name: "3D Glass Cutting Simulator", summary: "A 3D simulator of the glass cutting process.", tags: ["3D", "Simulation"] },
 ];
@@ -87,7 +148,31 @@ export const achievements: Achievement[] = [
 ];
 
 export const experience: { title: string; detail: string }[] = [
-  { title: "AI/ML team (current)", detail: "Developing AI agents and harnesses, model integration and automation." },
-  { title: "Implementation engineer", detail: "Getting systems deployed and working for the people who use them." },
-  { title: "Internship", detail: "Completed." },
+  {
+    title: "Associate Software Engineer · SPIL Labs (AI & ML Team)",
+    detail: "Aug 2026 – Present · Nugegoda, Sri Lanka. Automating and integrating AI across the existing SPIL glass-industry products, and building the company's in-house AI harness, SPIL AURA.",
+  },
+  {
+    title: "Software Engineering Intern · SPIL Labs (SPIL Opti Team)",
+    detail: "Feb 2026 – Aug 2026 · Industrial placement. Solo developer on three R&D systems: the GSAP Board Scanner, the Shape Drawer CAD editor and the Geometry Core engine.",
+  },
+  {
+    title: "Implementation engineer",
+    detail: "Getting systems deployed and working for the people who use them.",
+  },
+];
+
+export const education: { title: string; detail: string }[] = [
+  {
+    title: "BSc (Hons) in Information Technology · SLIIT",
+    detail: "Expected 2027. Specialising in Information Technology. Relevant coursework: Advanced Database Systems, Network Design & Management, Software Process & DevOps/SQA, Stakeholder Management, Frameworks & REST API Development.",
+  },
+  {
+    title: "G.C.E. Advanced Level (Maths Stream) · 2022",
+    detail: "C1 S2",
+  },
+  {
+    title: "G.C.E. Ordinary Level · 2017",
+    detail: "A5 B2 C2",
+  },
 ];

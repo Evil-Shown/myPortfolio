@@ -6,7 +6,7 @@
 
 An interactive developer portfolio: a hacking-style boot sequence, a hand-built **3D desk** with an old CRT PC, and a full **retro operating system** living inside that PC — with windows, a taskbar, a terminal, and a computer nested inside the computer.
 
-**Full-Stack & AI Engineer** · Java · TypeScript · Rust · AI / ML
+**Software Engineer · DevOps & AI/ML** · Python · Java · TypeScript · Rust · Docker
 
 [**View the code**](https://github.com/Evil-Shown/myPortfolio) · Light & dark themes · Mobile-friendly · Static (deploys anywhere)
 

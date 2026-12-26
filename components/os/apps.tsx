@@ -1,7 +1,7 @@
 "use client";
 import { FileCode2, GitBranch, ExternalLink, Star } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { achievements, experience, profile, projects, skills, type Project } from "@/content/portfolio";
+import { achievements, education, experience, profile, projects, skills, type Project } from "@/content/portfolio";
 
 export const githubUrl = `https://github.com/${profile.github}`;
 export const sortedAchievements = () => [...achievements].sort((a, b) => b.date.localeCompare(a.date));
@@ -110,7 +110,14 @@ export function Skills() {
 }
 
 export function Experience() {
-  return <>{experience.map((e) => <section key={e.title} className="os-card"><h3 style={{ fontSize: 15 }}>{e.title}</h3><div className="os-muted">{e.detail}</div></section>)}</>;
+  return (
+    <>
+      <h3 style={{ fontSize: 15 }}>Work</h3>
+      {experience.map((e) => <section key={e.title} className="os-card"><strong>{e.title}</strong><div className="os-muted">{e.detail}</div></section>)}
+      <h3 style={{ fontSize: 15, marginTop: 16 }}>Education</h3>
+      {education.map((e) => <section key={e.title} className="os-card"><strong>{e.title}</strong><div className="os-muted">{e.detail}</div></section>)}
+    </>
+  );
 }
 
 export function Contact() {

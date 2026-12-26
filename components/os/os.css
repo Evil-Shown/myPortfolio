@@ -76,3 +76,12 @@
   .os-icons{flex-direction:row;align-content:flex-start;overflow:auto}
 }
 @media (prefers-reduced-motion:reduce){.os-win{animation:none}.os-bug button{transition:none}}
+
+/* professional icon tiles */
+.os-glyph{background:linear-gradient(145deg,color-mix(in srgb,var(--accent-2) 80%,#000),color-mix(in srgb,var(--accent) 75%,#000));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:#fff;box-shadow:0 4px 10px #0005,inset 0 1px 0 #fff4}
+.os-glyph svg{width:24px;height:24px;stroke-width:1.8}
+.os-row svg{width:16px;height:16px;margin-right:8px;vertical-align:-3px}
+.os-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.os-btn:hover{background:color-mix(in srgb,var(--accent-2) 18%,var(--bg))}
+a.os-btn,a.os-btn:hover{text-decoration:none!important;color:var(--text)!important}
+a.os-btn svg{flex:none}

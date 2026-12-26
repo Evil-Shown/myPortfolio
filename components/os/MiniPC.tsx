@@ -1,4 +1,5 @@
 "use client";
+import { ScrollText, Activity, Bug, Cpu, MonitorCog } from "lucide-react";
 import { useState } from "react";
 import { profile, projects, skills } from "@/content/portfolio";
 
@@ -16,12 +17,12 @@ function BugHunt() {
   );
 }
 
-type File = { name: string; glyph: string; body: React.ReactNode };
+type File = { name: string; glyph: React.ReactNode; body: React.ReactNode };
 
 function files(level: number, open: (id: string) => void): File[] {
   if (level === 1) return [
-    { name: "readme.txt", glyph: "≡", body: <p>You found the PC inside the PC. It runs the things that did not fit on the big one. There is another computer in here…</p> },
-    { name: "taskmgr", glyph: "▥", body: (
+    { name: "readme.txt", glyph: <ScrollText />, body: <p>You found the PC inside the PC. It runs the things that did not fit on the big one. There is another computer in here…</p> },
+    { name: "taskmgr", glyph: <Activity />, body: (
       <>
         <p>Running processes:</p>
         {skills.flatMap((s) => s.items).map((s, i) => <div key={s} style={{ display: "flex", justifyContent: "space-between", fontFamily: "monospace" }}><span>{s}</span><span className="os-muted">PID {101 + i * 7}</span></div>)}
@@ -29,11 +30,11 @@ function files(level: number, open: (id: string) => void): File[] {
     ) },
   ];
   if (level === 2) return [
-    { name: "build.log", glyph: "≡", body: <p style={{ fontFamily: "monospace" }}>[ok] Next.js static export<br />[ok] TypeScript<br />[ok] Tailwind CSS<br />[ok] {projects.length} project(s) mounted<br />[??] one more machine detected</p> },
-    { name: "bughunt.exe", glyph: "✱", body: <BugHunt /> },
+    { name: "build.log", glyph: <ScrollText />, body: <p style={{ fontFamily: "monospace" }}>[ok] Next.js static export<br />[ok] TypeScript<br />[ok] Tailwind CSS<br />[ok] {projects.length} project(s) mounted<br />[??] one more machine detected</p> },
+    { name: "bughunt.exe", glyph: <Bug />, body: <BugHunt /> },
   ];
   return [
-    { name: "core.txt", glyph: "◆", body: (
+    { name: "core.txt", glyph: <Cpu />, body: (
       <>
         <p><strong>You reached the bottom.</strong> No more computers, just the person who built them.</p>
         <p>{profile.tagline}</p>
@@ -54,7 +55,7 @@ export default function MiniPC({ level = 1, open }: { level?: number; open: (id:
         <div className="os-muted" style={{ marginBottom: 6 }}>machine level {level} of 3</div>
         <div className="os-grid">
           {list.map((f) => <button key={f.name} className="os-icon" aria-pressed={active === f.name} onClick={() => setActive(active === f.name ? null : f.name)}><span className="os-glyph" aria-hidden>{f.glyph}</span>{f.name}</button>)}
-          {deeper && <button className="os-icon" aria-expanded={active === "pc"} onClick={() => setActive(active === "pc" ? null : "pc")}><span className="os-glyph" aria-hidden>🖥</span>Tiny PC</button>}
+          {deeper && <button className="os-icon" aria-expanded={active === "pc"} onClick={() => setActive(active === "pc" ? null : "pc")}><span className="os-glyph" aria-hidden><MonitorCog /></span>Tiny PC</button>}
         </div>
         {file && <div className="os-card">{file.body}</div>}
         {active === "pc" && <MiniPC level={level + 1} open={open} />}

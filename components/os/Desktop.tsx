@@ -5,24 +5,25 @@ import type { Theme } from "@/lib/types";
 import { About, Achievements, Contact, Experience, GitHub, ProjectDetail, Projects, Skills } from "./apps";
 import MiniPC from "./MiniPC";
 import Terminal from "./Terminal";
+import { UserRound, FolderKanban, Trophy, Wrench, Briefcase, Mail, GitBranch, SquareTerminal, MonitorCog, FileCode2 } from "lucide-react";
 import Window, { type Win } from "./Window";
 import "./os.css";
 
 const APPS = [
-  { id: "about", title: "About Me", glyph: "☺", w: 520, h: 440 },
-  { id: "projects", title: "Projects", glyph: "📁", w: 500, h: 360 },
-  { id: "achievements", title: "Achievements", glyph: "★", w: 520, h: 420 },
-  { id: "skills", title: "Skills", glyph: "⚙", w: 480, h: 440 },
-  { id: "experience", title: "Experience", glyph: "▣", w: 480, h: 380 },
-  { id: "contact", title: "Contact", glyph: "✉", w: 420, h: 360 },
-  { id: "github", title: "GitHub", glyph: "⑂", w: 520, h: 460 },
-  { id: "terminal", title: "Terminal", glyph: ">_", w: 580, h: 380 },
-  { id: "pc", title: "Inner PC", glyph: "🖥", w: 500, h: 500 },
+  { id: "about", title: "About Me", glyph: <UserRound />, w: 520, h: 440 },
+  { id: "projects", title: "Projects", glyph: <FolderKanban />, w: 500, h: 360 },
+  { id: "achievements", title: "Achievements", glyph: <Trophy />, w: 520, h: 420 },
+  { id: "skills", title: "Skills", glyph: <Wrench />, w: 480, h: 440 },
+  { id: "experience", title: "Experience", glyph: <Briefcase />, w: 480, h: 380 },
+  { id: "contact", title: "Contact", glyph: <Mail />, w: 420, h: 360 },
+  { id: "github", title: "GitHub", glyph: <GitBranch />, w: 520, h: 460 },
+  { id: "terminal", title: "Terminal", glyph: <SquareTerminal />, w: 580, h: 380 },
+  { id: "pc", title: "Inner PC", glyph: <MonitorCog />, w: 500, h: 500 },
 ];
 
 const meta = (id: string) =>
   APPS.find((a) => a.id === id) ??
-  { id, title: id.replace(/^project:/, ""), glyph: "▤", w: 420, h: 320 };
+  { id, title: id.replace(/^project:/, ""), glyph: <FileCode2 />, w: 420, h: 320 };
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());

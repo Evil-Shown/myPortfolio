@@ -8,22 +8,23 @@ import Terminal from "./Terminal";
 import { UserRound, FolderKanban, Trophy, Wrench, Briefcase, Mail, GitBranch, SquareTerminal, MonitorCog, FileCode2 } from "lucide-react";
 import Window, { type Win } from "./Window";
 import "./os.css";
+import "./pages.css";
 
 const APPS = [
-  { id: "about", title: "About Me", glyph: <UserRound />, w: 520, h: 440 },
-  { id: "projects", title: "Projects", glyph: <FolderKanban />, w: 500, h: 360 },
-  { id: "achievements", title: "Achievements", glyph: <Trophy />, w: 520, h: 420 },
-  { id: "skills", title: "Skills", glyph: <Wrench />, w: 480, h: 440 },
-  { id: "experience", title: "Experience", glyph: <Briefcase />, w: 480, h: 380 },
-  { id: "contact", title: "Contact", glyph: <Mail />, w: 420, h: 360 },
-  { id: "github", title: "GitHub", glyph: <GitBranch />, w: 520, h: 460 },
-  { id: "terminal", title: "Terminal", glyph: <SquareTerminal />, w: 580, h: 380 },
-  { id: "pc", title: "Inner PC", glyph: <MonitorCog />, w: 500, h: 500 },
+  { id: "about", title: "About Me", glyph: <UserRound />, tint: "#6366f1", w: 720, h: 580 },
+  { id: "projects", title: "Projects", glyph: <FolderKanban />, tint: "#f59e0b", w: 740, h: 580 },
+  { id: "achievements", title: "Achievements", glyph: <Trophy />, tint: "#eab308", w: 640, h: 540 },
+  { id: "skills", title: "Skills", glyph: <Wrench />, tint: "#10b981", w: 700, h: 570 },
+  { id: "experience", title: "Experience", glyph: <Briefcase />, tint: "#f43f5e", w: 660, h: 560 },
+  { id: "contact", title: "Contact", glyph: <Mail />, tint: "#06b6d4", w: 560, h: 540 },
+  { id: "github", title: "GitHub", glyph: <GitBranch />, tint: "#8b5cf6", w: 700, h: 560 },
+  { id: "terminal", title: "Terminal", glyph: <SquareTerminal />, tint: "#334155", w: 580, h: 380 },
+  { id: "pc", title: "Inner PC", glyph: <MonitorCog />, tint: "#0ea5e9", w: 640, h: 580 },
 ];
 
 const meta = (id: string) =>
   APPS.find((a) => a.id === id) ??
-  { id, title: id.replace(/^project:/, ""), glyph: <FileCode2 />, w: 420, h: 320 };
+  { id, title: id.replace(/^project:/, ""), glyph: <FileCode2 />, tint: "#f59e0b", w: 700, h: 580 };
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
@@ -105,7 +106,7 @@ export default function Desktop({ theme, onExit, onToggleTheme }: { theme: Theme
             <nav className="os-icons" aria-label="Desktop icons">
               {APPS.map((a) => (
                 <button key={a.id} className="os-icon" onClick={() => open(a.id)}>
-                  <span className="os-glyph" aria-hidden>{a.glyph}</span>
+                  <span className="os-glyph" style={{ "--tint": a.tint } as React.CSSProperties} aria-hidden>{a.glyph}</span>
                   {a.title}
                 </button>
               ))}
@@ -113,7 +114,7 @@ export default function Desktop({ theme, onExit, onToggleTheme }: { theme: Theme
             {wins.map((w) => {
               const m = meta(w.id);
               return (
-                <Window key={w.id} win={w} title={m.title} width={m.w} height={m.h} top={w.id === topId} flush={w.id === "terminal"}
+                <Window key={w.id} win={w} title={m.title} icon={m.glyph} width={m.w} height={m.h} top={w.id === topId} flush={w.id === "terminal"}
                   onFocus={() => focus(w.id)} onClose={() => close(w.id)} onChange={(p) => patch(w.id, p)}>
                   {content(w.id)}
                 </Window>

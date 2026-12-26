@@ -6,6 +6,7 @@ export type Win = { id: string; x: number; y: number; z: number; min: boolean; m
 type Props = {
   win: Win;
   title: string;
+  icon?: React.ReactNode;
   width: number;
   height: number;
   top: boolean;
@@ -16,7 +17,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function Window({ win, title, width, height, top, flush, onFocus, onClose, onChange, children }: Props) {
+export default function Window({ win, title, icon, width, height, top, flush, onFocus, onClose, onChange, children }: Props) {
   const ref = useRef<HTMLElement>(null);
   const drag = useRef<{ dx: number; dy: number } | null>(null);
 
@@ -62,6 +63,7 @@ export default function Window({ win, title, width, height, top, flush, onFocus,
         onPointerUp={() => { drag.current = null; }}
         onPointerCancel={() => { drag.current = null; }}
       >
+        {icon}
         <h2>{title}</h2>
         <button className="os-ctl" aria-label={`Minimise ${title}`} onClick={(e) => { e.stopPropagation(); onChange({ min: true }); }}>–</button>
         <button className="os-ctl os-max" aria-label={`Maximise ${title}`} onClick={() => onChange({ max: !win.max })}>□</button>

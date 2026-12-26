@@ -1,142 +1,245 @@
 "use client";
-import { FileCode2, GitBranch, ExternalLink, Star } from "lucide-react";
+import {
+  ArrowRight, Award, BookOpen, Bot, Boxes, Braces, Briefcase, Check, Code2, Copy, Cpu, Database, Download, ExternalLink, FileText, GitBranch,
+  GraduationCap, Layers, Link2, Mail, MapPin, Rocket, Send, ShieldCheck, Sparkles, Star, Trophy, Wrench, Zap,
+} from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { achievements, education, experience, profile, projects, skills, type Project } from "@/content/portfolio";
+import { achievements, education, experience, profile, projects, skills, type Job, type Project } from "@/content/portfolio";
+import { Chips, CountUp, cover, Flow, Heading, Hero, stagger } from "./ui";
 
 export const githubUrl = `https://github.com/${profile.github}`;
+const avatar = `https://github.com/${profile.github}.png?size=200`;
 export const sortedAchievements = () => [...achievements].sort((a, b) => b.date.localeCompare(a.date));
 
-export function Tags({ items }: { items: string[] }) {
-  return <div className="os-tags">{items.map((t) => <span key={t} className="os-tag">{t}</span>)}</div>;
-}
+const prettyDate = (d: string) =>
+  new Date(d.length === 7 ? `${d}-01` : d).toLocaleDateString("en-GB", { year: "numeric", month: "short", ...(d.length > 7 && { day: "numeric" }) });
 
 export function About({ open }: { open: (id: string) => void }) {
+  const figures = [
+    { n: projects.length, label: "projects", icon: <Layers /> },
+    { n: skills[0]?.items.length ?? 0, label: "languages", icon: <Braces /> },
+    { n: 3, label: "R&D systems built solo", icon: <Rocket /> },
+  ];
+  // Headings line up with the paragraphs in profile.about.
+  const chapters = [
+    { title: "Studying", icon: <GraduationCap /> },
+    { title: "Right now", icon: <Bot /> },
+    { title: "Before that", icon: <Rocket /> },
+    { title: "Next up", icon: <Sparkles /> },
+  ];
   return (
-    <>
-      <h3>{profile.name}</h3>
-      <p style={{ color: "var(--accent)", fontWeight: 700 }}>{profile.role}</p>
-      <p className="os-muted">{profile.tagline}</p>
-      {profile.about.map((p) => <p key={p}>{p}</p>)}
-      <div className="os-tags">
-        <button className="os-btn" onClick={() => open("projects")}>View projects</button>
-        <button className="os-btn" onClick={() => open("contact")}>Get in touch</button>
+    <div className="pg">
+      <Hero image="1451187580459-43490279c0fa" kicker={profile.role} title={<>Hi, I&apos;m <span className="pg-grad">{profile.name}</span></>} sub={profile.tagline}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pg-avatar" src={avatar} alt={`${profile.name}'s GitHub avatar`} width={76} height={76} />
+        <div className="pg-actions">
+          <button className="pg-btn pg-btn--main" onClick={() => open("projects")}>View projects <ArrowRight /></button>
+          <button className="pg-btn pg-btn--glass" onClick={() => open("contact")}><Send /> Get in touch</button>
+        </div>
+      </Hero>
+
+      <div className="pg-figures">
+        {figures.map((f, i) => (
+          <div key={f.label} className="pg-figure pg-rise" style={stagger(i)}>
+            <span aria-hidden>{f.icon}</span>
+            <strong><CountUp to={f.n} /></strong>
+            <small>{f.label}</small>
+          </div>
+        ))}
       </div>
-    </>
+
+      <Heading icon={<BookOpen />} note="the short version">My story</Heading>
+      <div className="pg-grid">
+        {profile.about.map((p, i) => (
+          <article key={p} className="pg-card pg-rise" style={stagger(i)}>
+            <span className="pg-badge" aria-hidden>{chapters[i]?.icon ?? <Sparkles />}</span>
+            <h5>{chapters[i]?.title ?? "More"}</h5>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }
 
 export function Projects({ open }: { open: (id: string) => void }) {
   const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   return (
-    <>
-      <p className="os-muted">C:\{profile.handle}\projects — {projects.length} item(s). Open a file for details.</p>
-      <div className="os-projlist">
-        {ordered.map((p) => (
-          <button key={p.name} className={`os-proj${p.featured ? " os-proj--star" : ""}`} onClick={() => open(`project:${p.name}`)}>
-            <span className="os-glyph" aria-hidden><FileCode2 /></span>
-            <span className="os-proj-body">
-              <span className="os-proj-head">
-                {p.featured && <Star size={13} className="os-starmark" aria-hidden />}
-                <strong>{p.name}</strong>
-                {p.status && <span className="os-chip">{p.status}</span>}
-              </span>
-              <span className="os-proj-sum">{p.summary}</span>
-              <Tags items={p.tags} />
+    <div className="pg">
+      <Hero image="1555066931-4365d14bab8c" icon={<Boxes />} kicker={`C:\\${profile.handle}\\projects`} title="Things I've built" sub="Firmware, computer vision, streaming and more. Open any card for the full story." />
+      <div className="pg-grid">
+        {ordered.map((p, i) => (
+          <button key={p.name} className={`pg-proj pg-rise${p.featured ? " pg-proj--star" : ""}`} style={stagger(i)} onClick={() => open(`project:${p.name}`)}>
+            <span className="pg-cover" style={cover(p.image, 700)}>
+              {p.featured && <span className="pg-flag"><Star /> Featured</span>}
+              {p.status && <span className="pg-status">{p.status}</span>}
+            </span>
+            <span className="pg-proj-body">
+              <strong>{p.name}</strong>
+              <span className="pg-clamp">{p.summary}</span>
+              <Chips items={p.tags} />
+              <span className="pg-more">Read more <ArrowRight /></span>
             </span>
           </button>
         ))}
       </div>
-      <h3 style={{ fontSize: 15, marginTop: 16 }}>On GitHub</h3>
+      <Heading icon={<GitBranch />} note="straight from the API">On GitHub</Heading>
       <RepoList />
-    </>
+    </div>
   );
 }
 
+const STAT_ICONS = [<Zap key="z" />, <Code2 key="c" />, <FileText key="f" />, <ShieldCheck key="s" />, <Cpu key="u" />, <Award key="a" />];
+
 export function ProjectDetail({ project: p }: { project: Project }) {
   return (
-    <>
-      <div className="os-proj-title">
-        {p.featured && <Star size={16} className="os-starmark" aria-hidden />}
-        <h3 style={{ margin: 0 }}>{p.name}</h3>
-      </div>
-      <div className="os-proj-meta">
-        {p.status && <span className="os-chip os-chip--on">● {p.status}</span>}
-        {p.date && <span className="os-muted">{p.date}</span>}
-      </div>
-      <p>{p.summary}</p>
-      {p.stats && p.stats.length > 0 && (
-        <div className="os-stats">
-          {p.stats.map((s) => (
-            <div key={s.label} className="os-stat">
-              <div className="os-stat-val">{s.value}</div>
-              <div className="os-stat-lbl">{s.label}</div>
+    <div className="pg">
+      <Hero image={p.image} kicker={[p.status, p.date && prettyDate(p.date)].filter(Boolean).join("  ·  ") || "Project"} title={p.name}>
+        <div className="pg-actions">
+          {p.repo && <a className="pg-btn pg-btn--main" href={p.repo} target="_blank" rel="noreferrer"><GitBranch /> View repo</a>}
+          {p.url && <a className="pg-btn pg-btn--glass" href={p.url} target="_blank" rel="noreferrer"><ExternalLink /> Live site</a>}
+        </div>
+      </Hero>
+      <p className="pg-lead">{p.summary}</p>
+      <Chips items={p.tags} />
+
+      {!!p.stats?.length && (
+        <div className="pg-stats">
+          {p.stats.map((s, i) => (
+            <div key={s.label} className="pg-card pg-rise" style={stagger(i)}>
+              <span className="pg-badge" aria-hidden>{STAT_ICONS[i % STAT_ICONS.length]}</span>
+              <strong>{s.value}</strong>
+              <small>{s.label}</small>
             </div>
           ))}
         </div>
       )}
-      {p.detail?.map((d) => <p key={d}>{d}</p>)}
-      {p.highlights && p.highlights.length > 0 && (
+
+      {!!p.steps?.length && (<><Heading icon={<Zap />}>How it flows</Heading><Flow steps={p.steps} /></>)}
+
+      {!!p.detail?.length && (
         <>
-          <h4 className="os-h4">Highlights</h4>
-          <ul className="os-list">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+          <Heading icon={<BookOpen />} note="background">The story</Heading>
+          {p.detail.map((d) => <p key={d} className="pg-prose">{d}</p>)}
         </>
       )}
-      <Tags items={p.tags} />
-      <div className="os-tags" style={{ marginTop: 10 }}>
-        {p.repo && <a className="os-btn" href={p.repo} target="_blank" rel="noreferrer"><GitBranch size={14} /> View repo</a>}
-        {p.url && <a className="os-btn" href={p.url} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Live site</a>}
-      </div>
-    </>
+
+      {!!p.highlights?.length && (
+        <>
+          <Heading icon={<Sparkles />} note="what I did">Highlights</Heading>
+          <ol className="pg-steps">
+            {p.highlights.map((h, i) => <li key={h} className="pg-card pg-rise" style={stagger(i)}>{h}</li>)}
+          </ol>
+        </>
+      )}
+    </div>
   );
 }
 
 export function Achievements() {
   return (
-    <ol className="os-time">
-      {sortedAchievements().map((a) => (
-        <li key={a.date + a.title}>
-          <time className="os-muted" dateTime={a.date}>{a.date}</time>
-          <h3 style={{ fontSize: 15 }}>{a.title}</h3>
-          <div>{a.detail}</div>
-          <Tags items={a.tags} />
+    <div className="pg">
+      <Hero image="1518770660439-4636190af475" icon={<Trophy />} kicker="Milestones" title="Achievements" sub="Moments I'm proud of, newest first." />
+      <ol className="pg-timeline">
+        {sortedAchievements().map((a, i) => (
+          <li key={a.date + a.title} className="pg-rise" style={stagger(i)}>
+            <span className="pg-dot pg-dot--gold" aria-hidden><Award /></span>
+            <article className="pg-card">
+              <time className="pg-date" dateTime={a.date}>{prettyDate(a.date)}</time>
+              <h5>{a.title}</h5>
+              <p>{a.detail}</p>
+              <Chips items={a.tags} />
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+const SKILL_ICONS: Record<string, React.ReactNode> = {
+  "Languages": <Code2 />, "Frameworks": <Layers />, "DevOps & Tools": <Wrench />,
+  "Data & Computer Vision": <Database />, "AI / ML": <Bot />, "In progress": <Rocket />,
+};
+
+export function Skills() {
+  return (
+    <div className="pg">
+      <Hero image="1677442136019-21780ecad995" icon={<Wrench />} kicker="Toolbox" title="Skills & tools" sub="What I reach for when I build and ship." />
+      <div className="pg-grid">
+        {skills.map((s, i) => (
+          <section key={s.group} className={`pg-card pg-rise${s.group === "In progress" ? " pg-card--wip" : ""}`} style={stagger(i)}>
+            <div className="pg-card-top">
+              <span className="pg-badge" aria-hidden>{SKILL_ICONS[s.group] ?? <Sparkles />}</span>
+              <h5>{s.group}</h5>
+              <em>{s.items.length}</em>
+            </div>
+            <Chips items={s.items} />
+            {s.group === "In progress" && <div className="pg-loading" aria-hidden />}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Jobs({ items, icon }: { items: Job[]; icon: React.ReactNode }) {
+  return (
+    <ol className="pg-timeline">
+      {items.map((e, i) => (
+        <li key={e.title} className="pg-rise" style={stagger(i)}>
+          <span className="pg-dot" aria-hidden>{icon}</span>
+          <article className="pg-card">
+            {e.period && <span className="pg-date">{e.period}</span>}
+            <h5>{e.title}</h5>
+            {e.org && <em className="pg-org">{e.org}</em>}
+            {e.place && <small className="pg-place"><MapPin /> {e.place}</small>}
+            <p>{e.detail}</p>
+          </article>
         </li>
       ))}
     </ol>
   );
 }
 
-export function Skills() {
-  return <>{skills.map((s) => <section key={s.group} className="os-card"><strong>{s.group}</strong><Tags items={s.items} /></section>)}</>;
-}
-
 export function Experience() {
   return (
-    <>
-      <h3 style={{ fontSize: 15 }}>Work</h3>
-      {experience.map((e) => <section key={e.title} className="os-card"><strong>{e.title}</strong><div className="os-muted">{e.detail}</div></section>)}
-      <h3 style={{ fontSize: 15, marginTop: 16 }}>Education</h3>
-      {education.map((e) => <section key={e.title} className="os-card"><strong>{e.title}</strong><div className="os-muted">{e.detail}</div></section>)}
-    </>
+    <div className="pg">
+      <Hero image="1497366216548-37526070297c" icon={<Briefcase />} kicker="Journey" title="Experience" sub="Where I've worked and what I've studied." />
+      <Heading icon={<Briefcase />}>Work</Heading>
+      <Jobs items={experience} icon={<Briefcase />} />
+      <Heading icon={<GraduationCap />}>Education</Heading>
+      <Jobs items={education} icon={<GraduationCap />} />
+    </div>
   );
 }
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
   const links = [
-    profile.email && { label: "Email", href: `mailto:${profile.email}`, text: profile.email },
-    profile.linkedin && { label: "LinkedIn", href: profile.linkedin, text: profile.linkedin },
-    { label: "GitHub", href: githubUrl, text: `github.com/${profile.github}` },
-    profile.cvUrl && { label: "CV", href: profile.cvUrl, text: "Download CV" },
-  ].filter((l): l is { label: string; href: string; text: string } => Boolean(l));
+    profile.email && { label: "Email", href: `mailto:${profile.email}`, text: profile.email, icon: <Mail />, tint: "#f43f5e" },
+    profile.linkedin && { label: "LinkedIn", href: profile.linkedin, text: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ""), icon: <Link2 />, tint: "#0a66c2" },
+    { label: "GitHub", href: githubUrl, text: `github.com/${profile.github}`, icon: <GitBranch />, tint: "#8b5cf6" },
+    profile.cvUrl && { label: "CV", href: profile.cvUrl, text: "Download CV", icon: <Download />, tint: "#10b981" },
+  ].filter((l): l is Exclude<typeof l, "" | false> => Boolean(l));
   return (
-    <>
-      <h3>Contact {profile.name}</h3>
-      {links.map((l) => (
-        <div key={l.label} className="os-card">
-          <div className="os-muted">{l.label}</div>
-          <a href={l.href} target="_blank" rel="noreferrer">{l.text}</a>
-        </div>
-      ))}
-    </>
+    <div className="pg">
+      <Hero image="1451187580459-43490279c0fa" icon={<Send />} kicker="Say hello" title="Let's talk" sub="Roles, projects or a good technical problem." />
+      <div className="pg-links">
+        {links.map((l, i) => (
+          <a key={l.label} className="pg-link pg-rise" style={{ ...stagger(i), "--tint": l.tint } as React.CSSProperties} href={l.href} target="_blank" rel="noreferrer">
+            <span className="pg-link-ico" aria-hidden>{l.icon}</span>
+            <span><strong>{l.label}</strong><small>{l.text}</small></span>
+            <ArrowRight className="pg-go" aria-hidden />
+          </a>
+        ))}
+      </div>
+      {profile.email && (
+        <button className="pg-btn" onClick={() => navigator.clipboard?.writeText(profile.email).then(() => setCopied(true), () => setCopied(false))}>
+          {copied ? <><Check /> Email copied</> : <><Copy /> Copy email address</>}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -147,13 +250,23 @@ let repoCache: Repo[] | null = null;
 
 export function GitHub() {
   return (
-    <>
-      <h3>@{profile.github}</h3>
-      <p><a className="os-btn" href={githubUrl} target="_blank" rel="noreferrer"><GitBranch size={14} /> Open profile on GitHub</a></p>
+    <div className="pg">
+      <Hero image="1504639725590-34d0984388bd" kicker="Open source" title={`@${profile.github}`} sub="Live list of my public repositories.">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pg-avatar" src={avatar} alt={`${profile.name}'s GitHub avatar`} width={76} height={76} />
+        <div className="pg-actions">
+          <a className="pg-btn pg-btn--main" href={githubUrl} target="_blank" rel="noreferrer"><GitBranch /> Open profile</a>
+        </div>
+      </Hero>
       <RepoList />
-    </>
+    </div>
   );
 }
+
+const LANG: Record<string, string> = {
+  TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572a5", Java: "#b07219", Rust: "#dea584", "C#": "#178600",
+  C: "#8a8f98", "C++": "#f34b7d", PHP: "#4f5d95", HTML: "#e34c26", CSS: "#663399", Kotlin: "#a97bff", PowerShell: "#2b7bd6",
+};
 
 function RepoList() {
   const [repos, setRepos] = useState<Repo[] | null>(repoCache);
@@ -177,25 +290,34 @@ function RepoList() {
   return (
     <div aria-live="polite">
       {error ? (
-        <div className="os-card"><p>Could not load repositories. {error}</p><button className="os-btn" onClick={retry}>Retry</button></div>
+        <div className="pg-card"><p>Could not load repositories. {error}</p><button className="pg-btn" onClick={retry}>Retry</button></div>
       ) : !repos ? (
-        <p className="os-muted">Loading repositories…</p>
+        <div className="pg-grid" aria-label="Loading repositories">{[0, 1, 2, 3].map((n) => <div key={n} className="pg-card pg-skel" />)}</div>
       ) : repos.length === 0 ? (
         <p className="os-muted">No public repositories yet.</p>
       ) : (
-        repos.map((r) => (
-          <div key={r.id} className="os-card">
-            <strong>{r.name}</strong>
-            {r.description && <div>{r.description}</div>}
-            <div className="os-muted">{[r.language, r.stargazers_count > 0 && `★ ${r.stargazers_count}`, r.fork && "fork"].filter(Boolean).join(" · ")}</div>
-            <div className="os-tags">
-              <a className="os-btn" href={r.html_url} target="_blank" rel="noreferrer" aria-label={`View ${r.name} code`}><GitBranch size={14} /> View repo</a>
-              {r.homepage && /^https?:\/\//.test(r.homepage) && (
-                <a className="os-btn" href={r.homepage} target="_blank" rel="noreferrer" aria-label={`Open ${r.name} live site`}><ExternalLink size={14} /> Live site</a>
-              )}
+        <div className="pg-grid">
+          {repos.map((r, i) => (
+            <div key={r.id} className="pg-card pg-repo pg-rise" style={stagger(Math.min(i, 10))}>
+              <div className="pg-card-top">
+                <span className="pg-badge" aria-hidden><GitBranch /></span>
+                <h5>{r.name}</h5>
+              </div>
+              {r.description && <p className="pg-clamp">{r.description}</p>}
+              <div className="pg-meta">
+                {r.language && <span><i style={{ background: LANG[r.language] ?? "var(--accent)" }} />{r.language}</span>}
+                {r.stargazers_count > 0 && <span><Star /> {r.stargazers_count}</span>}
+                {r.fork && <span>fork</span>}
+              </div>
+              <div className="pg-actions">
+                <a className="pg-btn" href={r.html_url} target="_blank" rel="noreferrer" aria-label={`View ${r.name} code`}><Code2 /> Code</a>
+                {r.homepage && /^https?:\/\//.test(r.homepage) && (
+                  <a className="pg-btn" href={r.homepage} target="_blank" rel="noreferrer" aria-label={`Open ${r.name} live site`}><ExternalLink /> Live</a>
+                )}
+              </div>
             </div>
-          </div>
-        ))
+          ))}
+        </div>
       )}
     </div>
   );

@@ -38,11 +38,14 @@ export type Project = {
   detail?: string[];   // extra paragraphs shown in the pop-up
   highlights?: string[]; // bullet points of what was done
   stats?: { label: string; value: string }[]; // small figure grid
+  image?: string;      // Unsplash photo id or full image URL, used as the cover
+  steps?: string[];    // short pipeline shown as an animated flow
 };
 
 export const projects: Project[] = [
   {
     name: "Huawei B310s-927 Firmware Reverse Engineering & Carrier Unlock",
+    image: "1518770660439-4636190af475", steps: ["Map firmware", "Crack signing", "Build image", "Flash", "Unlock"],
     summary:
       "Reverse-engineered a carrier-locked Huawei router's Balong firmware format, RSA signing system and update validator; built and re-signed a minimal root-enabled firmware, flashed it through the router's own WebUI, and removed the SIM lock from a root shell — preserving device identity and using no hardware tools or paid unlock services.",
     tags: ["Embedded Systems", "Reverse Engineering", "Firmware", "Security", "Networking"],
@@ -74,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     name: "Chitra Cinema",
+    image: "1489599849927-2ee91cede3ba",
     summary: "A live streaming platform for Sri Lankan audiences, with catalogue browsing, live TV and a desktop app.",
     tags: ["Next.js", "TypeScript", "Express", "Expo", "Electron"],
     status: "Live",
@@ -93,6 +97,7 @@ export const projects: Project[] = [
   },
   {
     name: "GSAP Board Scanner",
+    image: "1581091226825-a6a2a5aee158", steps: ["Photo", "Calibrate", "Contour", "Vectorise", "CAD"],
     summary: "A computer-vision pipeline that turns photos of physical glass boards into clean vector geometry for CAD.",
     tags: ["Python", "OpenCV", "Computer Vision"],
     status: "In use",
@@ -105,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     name: "Shape Drawer CAD Editor",
+    image: "1461749280684-dccba630e2f6", steps: ["Draw shape", "Add guides", "Export JSON", "Java render"],
     summary: "A parametric 2D shape editor for designing manufacturable glass shapes.",
     tags: ["React", "Three.js", "Java"],
     status: "In use",
@@ -116,23 +122,26 @@ export const projects: Project[] = [
   },
   {
     name: "Airline Ticket Reservation System",
+    image: "1436491865332-7a61a109cc05",
     summary: "A MERN-stack booking platform built as a SLIIT team project.",
     tags: ["MERN", "Stripe"],
     detail: ["Team project as Project Leader. I owned user profile management, the full backend and the Stripe payment integration."],
   },
   {
     name: "Land Sales Management System",
+    image: "1500382017468-9049fed747ef",
     summary: "A full-stack land sales application that I built solo, end to end.",
     tags: ["PHP", "MySQL"],
   },
   {
     name: "Online Shopping Store System",
+    image: "1472851294608-062f824d29cc",
     summary: "A Java online store built as a SLIIT team project.",
     tags: ["Java"],
     detail: ["Team project as Project Leader. I led the team and owned user profiles with session-based login and registration."],
   },
-  { name: "Mini ERP systems", summary: "Simple, focused ERP systems built as side projects.", tags: ["ERP"] },
-  { name: "3D Glass Cutting Simulator", summary: "A 3D simulator of the glass cutting process.", tags: ["3D", "Simulation"] },
+  { name: "Mini ERP systems", image: "1460925895917-afdab827c52f", summary: "Simple, focused ERP systems built as side projects.", tags: ["ERP"] },
+  { name: "3D Glass Cutting Simulator", image: "1504639725590-34d0984388bd", summary: "A 3D simulator of the glass cutting process.", tags: ["3D", "Simulation"] },
 ];
 
 export type Achievement = { date: string; title: string; detail: string; tags: string[] };
@@ -147,14 +156,22 @@ export const achievements: Achievement[] = [
   },
 ];
 
-export const experience: { title: string; detail: string }[] = [
+export type Job = { title: string; org?: string; period?: string; place?: string; detail: string };
+
+export const experience: Job[] = [
   {
-    title: "Associate Software Engineer · SPIL Labs (AI & ML Team)",
-    detail: "Aug 2026 – Present · Nugegoda, Sri Lanka. Automating and integrating AI across the existing SPIL glass-industry products, and building the company's in-house AI harness, SPIL AURA.",
+    title: "Associate Software Engineer",
+    org: "SPIL Labs · AI & ML Team",
+    period: "Aug 2026 – Present",
+    place: "Nugegoda, Sri Lanka",
+    detail: "Automating and integrating AI across the existing SPIL glass-industry products, and building the company's in-house AI harness, SPIL AURA.",
   },
   {
-    title: "Software Engineering Intern · SPIL Labs (SPIL Opti Team)",
-    detail: "Feb 2026 – Aug 2026 · Industrial placement. Solo developer on three R&D systems: the GSAP Board Scanner, the Shape Drawer CAD editor and the Geometry Core engine.",
+    title: "Software Engineering Intern",
+    org: "SPIL Labs · SPIL Opti Team",
+    period: "Feb 2026 – Aug 2026",
+    place: "Industrial placement",
+    detail: "Solo developer on three R&D systems: the GSAP Board Scanner, the Shape Drawer CAD editor and the Geometry Core engine.",
   },
   {
     title: "Implementation engineer",
@@ -162,17 +179,13 @@ export const experience: { title: string; detail: string }[] = [
   },
 ];
 
-export const education: { title: string; detail: string }[] = [
+export const education: Job[] = [
   {
-    title: "BSc (Hons) in Information Technology · SLIIT",
-    detail: "Expected 2027. Specialising in Information Technology. Relevant coursework: Advanced Database Systems, Network Design & Management, Software Process & DevOps/SQA, Stakeholder Management, Frameworks & REST API Development.",
+    title: "BSc (Hons) in Information Technology",
+    org: "SLIIT",
+    period: "Expected 2027",
+    detail: "Specialising in Information Technology. Relevant coursework: Advanced Database Systems, Network Design & Management, Software Process & DevOps/SQA, Stakeholder Management, Frameworks & REST API Development.",
   },
-  {
-    title: "G.C.E. Advanced Level (Maths Stream) · 2022",
-    detail: "C1 S2",
-  },
-  {
-    title: "G.C.E. Ordinary Level · 2017",
-    detail: "A5 B2 C2",
-  },
+  { title: "G.C.E. Advanced Level (Maths Stream)", period: "2022", detail: "C1 S2" },
+  { title: "G.C.E. Ordinary Level", period: "2017", detail: "A5 B2 C2" },
 ];

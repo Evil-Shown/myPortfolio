@@ -36,6 +36,8 @@ export function Projects({ open }: { open: (id: string) => void }) {
           </button>
         ))}
       </div>
+      <h3 style={{ fontSize: 15, marginTop: 16 }}>On GitHub</h3>
+      <RepoList />
     </>
   );
 }
@@ -95,47 +97,63 @@ export function Contact() {
   );
 }
 
-type Repo = { id: number; name: string; html_url: string; description: string | null; language: string | null; stargazers_count: number; fork: boolean };
+type Repo = { id: number; name: string; html_url: string; description: string | null; language: string | null; stargazers_count: number; fork: boolean; homepage: string | null };
+
+// Shared between windows so reopening does not burn GitHub's hourly rate limit.
+let repoCache: Repo[] | null = null;
 
 export function GitHub() {
-  const [repos, setRepos] = useState<Repo[] | null>(null);
+  return (
+    <>
+      <h3>@{profile.github}</h3>
+      <p><a href={githubUrl} target="_blank" rel="noreferrer">Open profile on GitHub ↗</a></p>
+      <RepoList />
+    </>
+  );
+}
+
+function RepoList() {
+  const [repos, setRepos] = useState<Repo[] | null>(repoCache);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => { setError(""); setRepos(null); setAttempt((n) => n + 1); }, []);
 
   useEffect(() => {
+    if (repoCache) return;
     const ctl = new AbortController();
     fetch(`https://api.github.com/users/${encodeURIComponent(profile.github)}/repos?sort=updated&per_page=100`, { signal: ctl.signal })
       .then((r) => {
         if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? "GitHub rate limit reached. Try again later." : `GitHub returned ${r.status}.`);
         return r.json() as Promise<Repo[]>;
       })
-      .then(setRepos)
+      .then((list) => { repoCache = list; setRepos(list); })
       .catch((e: Error) => { if (!ctl.signal.aborted) setError(e.message); });
     return () => ctl.abort();
   }, [attempt]);
 
   return (
-    <>
-      <h3>@{profile.github}</h3>
-      <p><a href={githubUrl} target="_blank" rel="noreferrer">Open profile on GitHub ↗</a></p>
-      <div aria-live="polite">
-        {error ? (
-          <div className="os-card"><p>Could not load repositories. {error}</p><button className="os-btn" onClick={retry}>Retry</button></div>
-        ) : !repos ? (
-          <p className="os-muted">Loading repositories…</p>
-        ) : repos.length === 0 ? (
-          <p className="os-muted">No public repositories yet.</p>
-        ) : (
-          repos.map((r) => (
-            <div key={r.id} className="os-card">
-              <a href={r.html_url} target="_blank" rel="noreferrer"><strong>{r.name}</strong></a>
-              {r.description && <div>{r.description}</div>}
-              <div className="os-muted">{[r.language, r.stargazers_count > 0 && `★ ${r.stargazers_count}`, r.fork && "fork"].filter(Boolean).join(" · ")}</div>
+    <div aria-live="polite">
+      {error ? (
+        <div className="os-card"><p>Could not load repositories. {error}</p><button className="os-btn" onClick={retry}>Retry</button></div>
+      ) : !repos ? (
+        <p className="os-muted">Loading repositories…</p>
+      ) : repos.length === 0 ? (
+        <p className="os-muted">No public repositories yet.</p>
+      ) : (
+        repos.map((r) => (
+          <div key={r.id} className="os-card">
+            <strong>{r.name}</strong>
+            {r.description && <div>{r.description}</div>}
+            <div className="os-muted">{[r.language, r.stargazers_count > 0 && `★ ${r.stargazers_count}`, r.fork && "fork"].filter(Boolean).join(" · ")}</div>
+            <div className="os-tags">
+              <a className="os-btn" href={r.html_url} target="_blank" rel="noreferrer" aria-label={`View ${r.name} code`}>View code ↗</a>
+              {r.homepage && /^https?:\/\//.test(r.homepage) && (
+                <a className="os-btn" href={r.homepage} target="_blank" rel="noreferrer" aria-label={`Open ${r.name} live site`}>Live site ↗</a>
+              )}
             </div>
-          ))
-        )}
-      </div>
-    </>
+          </div>
+        ))
+      )}
+    </div>
   );
 }

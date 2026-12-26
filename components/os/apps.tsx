@@ -1,0 +1,141 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import { achievements, experience, profile, projects, skills, type Project } from "@/content/portfolio";
+
+export const githubUrl = `https://github.com/${profile.github}`;
+export const sortedAchievements = () => [...achievements].sort((a, b) => b.date.localeCompare(a.date));
+
+export function Tags({ items }: { items: string[] }) {
+  return <div className="os-tags">{items.map((t) => <span key={t} className="os-tag">{t}</span>)}</div>;
+}
+
+export function About({ open }: { open: (id: string) => void }) {
+  return (
+    <>
+      <h3>{profile.name}</h3>
+      <p style={{ color: "var(--accent)", fontWeight: 700 }}>{profile.role}</p>
+      <p className="os-muted">{profile.tagline}</p>
+      {profile.about.map((p) => <p key={p}>{p}</p>)}
+      <div className="os-tags">
+        <button className="os-btn" onClick={() => open("projects")}>View projects</button>
+        <button className="os-btn" onClick={() => open("contact")}>Get in touch</button>
+      </div>
+    </>
+  );
+}
+
+export function Projects({ open }: { open: (id: string) => void }) {
+  return (
+    <>
+      <p className="os-muted">C:\{profile.handle}\projects — {projects.length} item(s). Open a file for details.</p>
+      <div className="os-grid">
+        {projects.map((p) => (
+          <button key={p.name} className="os-icon" onClick={() => open(`project:${p.name}`)}>
+            <span className="os-glyph" aria-hidden>▤</span>
+            {p.name}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function ProjectDetail({ project: p }: { project: Project }) {
+  return (
+    <>
+      <h3>{p.name}</h3>
+      {p.status && <p style={{ color: "var(--accent)" }}>● {p.status}</p>}
+      <p>{p.summary}</p>
+      <Tags items={p.tags} />
+      {p.url && <p><a href={p.url} target="_blank" rel="noreferrer">Visit project ↗</a></p>}
+    </>
+  );
+}
+
+export function Achievements() {
+  return (
+    <ol className="os-time">
+      {sortedAchievements().map((a) => (
+        <li key={a.date + a.title}>
+          <time className="os-muted" dateTime={a.date}>{a.date}</time>
+          <h3 style={{ fontSize: 15 }}>{a.title}</h3>
+          <div>{a.detail}</div>
+          <Tags items={a.tags} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Skills() {
+  return <>{skills.map((s) => <section key={s.group} className="os-card"><strong>{s.group}</strong><Tags items={s.items} /></section>)}</>;
+}
+
+export function Experience() {
+  return <>{experience.map((e) => <section key={e.title} className="os-card"><h3 style={{ fontSize: 15 }}>{e.title}</h3><div className="os-muted">{e.detail}</div></section>)}</>;
+}
+
+export function Contact() {
+  const links = [
+    profile.email && { label: "Email", href: `mailto:${profile.email}`, text: profile.email },
+    profile.linkedin && { label: "LinkedIn", href: profile.linkedin, text: profile.linkedin },
+    { label: "GitHub", href: githubUrl, text: `github.com/${profile.github}` },
+    profile.cvUrl && { label: "CV", href: profile.cvUrl, text: "Download CV" },
+  ].filter((l): l is { label: string; href: string; text: string } => Boolean(l));
+  return (
+    <>
+      <h3>Contact {profile.name}</h3>
+      {links.map((l) => (
+        <div key={l.label} className="os-card">
+          <div className="os-muted">{l.label}</div>
+          <a href={l.href} target="_blank" rel="noreferrer">{l.text}</a>
+        </div>
+      ))}
+    </>
+  );
+}
+
+type Repo = { id: number; name: string; html_url: string; description: string | null; language: string | null; stargazers_count: number; fork: boolean };
+
+export function GitHub() {
+  const [repos, setRepos] = useState<Repo[] | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => { setError(""); setRepos(null); setAttempt((n) => n + 1); }, []);
+
+  useEffect(() => {
+    const ctl = new AbortController();
+    fetch(`https://api.github.com/users/${encodeURIComponent(profile.github)}/repos?sort=updated&per_page=100`, { signal: ctl.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? "GitHub rate limit reached. Try again later." : `GitHub returned ${r.status}.`);
+        return r.json() as Promise<Repo[]>;
+      })
+      .then(setRepos)
+      .catch((e: Error) => { if (!ctl.signal.aborted) setError(e.message); });
+    return () => ctl.abort();
+  }, [attempt]);
+
+  return (
+    <>
+      <h3>@{profile.github}</h3>
+      <p><a href={githubUrl} target="_blank" rel="noreferrer">Open profile on GitHub ↗</a></p>
+      <div aria-live="polite">
+        {error ? (
+          <div className="os-card"><p>Could not load repositories. {error}</p><button className="os-btn" onClick={retry}>Retry</button></div>
+        ) : !repos ? (
+          <p className="os-muted">Loading repositories…</p>
+        ) : repos.length === 0 ? (
+          <p className="os-muted">No public repositories yet.</p>
+        ) : (
+          repos.map((r) => (
+            <div key={r.id} className="os-card">
+              <a href={r.html_url} target="_blank" rel="noreferrer"><strong>{r.name}</strong></a>
+              {r.description && <div>{r.description}</div>}
+              <div className="os-muted">{[r.language, r.stargazers_count > 0 && `★ ${r.stargazers_count}`, r.fork && "fork"].filter(Boolean).join(" · ")}</div>
+            </div>
+          ))
+        )}
+      </div>
+    </>
+  );
+}

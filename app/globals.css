@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root, [data-theme="dark"] {
+  --bg: #07090d; --surface: #10141c; --text: #e8ecf4; --muted: #8b95a7;
+  --line: #252c3a; --accent: #5cf2a5; --accent-2: #7c8cff;
+}
+[data-theme="light"] {
+  --bg: #f3efe6; --surface: #fffdf8; --text: #171a21; --muted: #5d6472;
+  --line: #d9d3c6; --accent: #0a8f5b; --accent-2: #4453d6;
+}
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); }
+body { font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; }

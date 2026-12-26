@@ -1,5 +1,5 @@
 "use client";
-import { FileCode2, GitBranch, ExternalLink } from "lucide-react";
+import { FileCode2, GitBranch, ExternalLink, Star } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { achievements, experience, profile, projects, skills, type Project } from "@/content/portfolio";
 
@@ -26,14 +26,23 @@ export function About({ open }: { open: (id: string) => void }) {
 }
 
 export function Projects({ open }: { open: (id: string) => void }) {
+  const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   return (
     <>
       <p className="os-muted">C:\{profile.handle}\projects — {projects.length} item(s). Open a file for details.</p>
-      <div className="os-grid">
-        {projects.map((p) => (
-          <button key={p.name} className="os-icon" onClick={() => open(`project:${p.name}`)}>
+      <div className="os-projlist">
+        {ordered.map((p) => (
+          <button key={p.name} className={`os-proj${p.featured ? " os-proj--star" : ""}`} onClick={() => open(`project:${p.name}`)}>
             <span className="os-glyph" aria-hidden><FileCode2 /></span>
-            {p.name}
+            <span className="os-proj-body">
+              <span className="os-proj-head">
+                {p.featured && <Star size={13} className="os-starmark" aria-hidden />}
+                <strong>{p.name}</strong>
+                {p.status && <span className="os-chip">{p.status}</span>}
+              </span>
+              <span className="os-proj-sum">{p.summary}</span>
+              <Tags items={p.tags} />
+            </span>
           </button>
         ))}
       </div>
@@ -46,11 +55,37 @@ export function Projects({ open }: { open: (id: string) => void }) {
 export function ProjectDetail({ project: p }: { project: Project }) {
   return (
     <>
-      <h3>{p.name}</h3>
-      {p.status && <p style={{ color: "var(--accent)" }}>● {p.status}</p>}
+      <div className="os-proj-title">
+        {p.featured && <Star size={16} className="os-starmark" aria-hidden />}
+        <h3 style={{ margin: 0 }}>{p.name}</h3>
+      </div>
+      <div className="os-proj-meta">
+        {p.status && <span className="os-chip os-chip--on">● {p.status}</span>}
+        {p.date && <span className="os-muted">{p.date}</span>}
+      </div>
       <p>{p.summary}</p>
+      {p.stats && p.stats.length > 0 && (
+        <div className="os-stats">
+          {p.stats.map((s) => (
+            <div key={s.label} className="os-stat">
+              <div className="os-stat-val">{s.value}</div>
+              <div className="os-stat-lbl">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      )}
+      {p.detail?.map((d) => <p key={d}>{d}</p>)}
+      {p.highlights && p.highlights.length > 0 && (
+        <>
+          <h4 className="os-h4">Highlights</h4>
+          <ul className="os-list">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+        </>
+      )}
       <Tags items={p.tags} />
-      {p.url && <p><a href={p.url} target="_blank" rel="noreferrer">Visit project ↗</a></p>}
+      <div className="os-tags" style={{ marginTop: 10 }}>
+        {p.repo && <a className="os-btn" href={p.repo} target="_blank" rel="noreferrer"><GitBranch size={14} /> View repo</a>}
+        {p.url && <a className="os-btn" href={p.url} target="_blank" rel="noreferrer"><ExternalLink size={14} /> Live site</a>}
+      </div>
     </>
   );
 }
